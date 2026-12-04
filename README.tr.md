@@ -12,6 +12,8 @@
 
 **[Atölyeyi aç](https://ayberkaarda.github.io/TheAnswerWorkshop/)**
 
+<img src="docs/images/workshop-light.png" alt="Three.js makinesi ve tamamlanmış RAG deneyiyle açık temalı atölye" width="900">
+
 </div>
 
 **Öne çıkanlar:**
@@ -43,6 +45,30 @@ flowchart LR
 ```
 
 Ayarları alan `simulate()` çevrilmiş adımlar üretir. İşlem izi ve makine aynı etkin adımı kullanır. Kavram verisi simülasyon ve görselleştirmeden ayrıdır. Hash bağlantıları sunucu yönlendirmesi gerektirmez.
+
+## Ekran görüntüleri
+
+Görseller canlı GitHub Pages sitesinden Playwright ve başsız Chrome ile alındı. Masaüstü görünümleri İngilizce, mobil görünümler Türkçedir. Tekrarlanabilir çekimler için animasyonlar kapatıldı.
+
+### Atölye
+
+| Açık tema | Koyu tema |
+| --- | --- |
+| ![Atölye, açık tema](docs/images/workshop-light.png) | ![Atölye, koyu tema](docs/images/workshop-dark.png) |
+
+### Kavram dizini ve ayrıntılı açıklamalar
+
+| Aranabilir dizin | RAG açıklaması |
+| --- | --- |
+| ![32 kavramın dizini](docs/images/concept-index.png) | ![RAG tanımı, çalışma mantığı ve uygulaması](docs/images/concept-rag.png) |
+
+### Mobil
+
+| Açık tema | Koyu tema |
+| --- | --- |
+| <img src="docs/images/mobile-light.png" alt="Türkçe mobil atölye, açık tema" width="300"> | <img src="docs/images/mobile-dark.png" alt="Türkçe mobil atölye, koyu tema" width="300"> |
+
+Görselleri yenilemek için `node scripts/capture-screenshots.mjs` çalıştır. Windows'ta kurulu Chrome, diğer ortamlarda Playwright Chromium kullanılır (`npx playwright install chromium`). Farklı bir yayın için `SCREENSHOT_URL` ayarlanabilir. Betik tema ve animasyon tercihlerini, kavram sayısını, genişletilmiş içeriği ve yatay taşmayı da denetler.
 
 ## Teknolojiler
 
@@ -87,10 +113,13 @@ Müze verileri kurgusaldır. Eğitim simülasyonları gerçek model veya MCP sun
 src/App.tsx               Arayüz, gezinme ve tercihler
 src/WorkshopScene.tsx     Three.js makinesi ve canvas alternatifi
 src/content.ts            İki dilli kavramlar ve kaynaklar
+src/deepDives.ts          Genişletilmiş çalışma mantığı ve kullanım açıklamaları
 src/simulation.ts         Yerel deney motoru
 src/simulation.test.ts    Davranış ve içerik denetimleri
 src/style.css             Uyarlanabilir açık/koyu tasarım
 public/favicon.svg        Atölye logosu
+docs/images/              Canlı site ekran görüntüleri
+scripts/                  Tekrarlanabilir ekran görüntüsü betiği
 .github/workflows/        Pages yayını
 ```
 

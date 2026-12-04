@@ -12,6 +12,8 @@ English | [Türkçe](README.tr.md)
 
 **[Open the workshop](https://ayberkaarda.github.io/TheAnswerWorkshop/)**
 
+<img src="docs/images/workshop-light.png" alt="The Answer Workshop with its Three.js machine and completed RAG experiment in light theme" width="900">
+
 </div>
 
 **Worth a look:**
@@ -43,6 +45,30 @@ flowchart LR
 ```
 
 Settings enter `simulate()`, which returns localized steps. The trace and machine share the active step. Concept data is separate from rendering and simulation. Hash routes support direct links without server rewrites.
+
+## Screenshots
+
+Captured from the live GitHub Pages site with Playwright and headless Chrome. Desktop views use English; mobile views use Turkish. Animations are paused for reproducible captures.
+
+### Workshop
+
+| Light | Dark |
+| --- | --- |
+| ![Workshop, light theme](docs/images/workshop-light.png) | ![Workshop, dark theme](docs/images/workshop-dark.png) |
+
+### Concept index and detailed explanations
+
+| Searchable index | RAG explained |
+| --- | --- |
+| ![All 32 concepts](docs/images/concept-index.png) | ![RAG definition, working principles and practical usage](docs/images/concept-rag.png) |
+
+### Mobile
+
+| Light | Dark |
+| --- | --- |
+| <img src="docs/images/mobile-light.png" alt="Turkish mobile workshop in light theme" width="300"> | <img src="docs/images/mobile-dark.png" alt="Turkish mobile workshop in dark theme" width="300"> |
+
+To refresh the images, run `node scripts/capture-screenshots.mjs`. It uses installed Chrome on Windows, or Playwright Chromium elsewhere (`npx playwright install chromium`). Set `SCREENSHOT_URL` to capture a different deployment. The script also checks theme and animation persistence, concept count, expanded content and horizontal overflow.
 
 ## Tech stack
 
@@ -87,10 +113,13 @@ Museum data is fictional. These educational simulations do not run a real model 
 src/App.tsx               Interface, navigation and preferences
 src/WorkshopScene.tsx     Three.js machine and canvas fallback
 src/content.ts            Bilingual concepts and sources
+src/deepDives.ts          Extended working principles and practical guidance
 src/simulation.ts         Local experiment engine
 src/simulation.test.ts    Behavior and curriculum checks
 src/style.css             Responsive light/dark design
 public/favicon.svg        Workshop mark
+docs/images/              Live-site screenshots
+scripts/                  Repeatable screenshot capture
 .github/workflows/        Pages deployment
 ```
 
